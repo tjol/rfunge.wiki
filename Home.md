@@ -54,5 +54,5 @@ There are many befunge (and sometimes unefunge/trefunge) interpreters out there.
 
 Honourable mention goes to [jsFunge-98](https://gitlab.com/PurkkaKoodari/jsfunge-98) by Purkka Koodari ([live here](https://purkka.codes/jsfunge-98/befunge98.html)), the best attempt to bring Befunge-98 to the web I've seen (at least before rfunge). JsFunge-98 is not complete and standards-compliant, but it is impressive nonetheless.
 
-[Funge++](https://github.com/cwesson/funge-plus-plus) a Funge-98 interpreter being written by Conlan Wesson in C++, also looks pretty good.
+[Funge++](https://github.com/cwesson/funge-plus-plus) a Funge-98 interpreter being written by Conlan Wesson in C++, also looks like a fairly good effort.
 
