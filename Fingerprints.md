@@ -70,7 +70,7 @@ V | (n — n)       | Absolute value of double precision fp number
 X | (n — n)       | Exponential of double precision fp number (e**n)
 Y | (x y — n)     | Raise x to the power of y
 
-**Addendum:** The docs do not mention whether these instructions operator on one or two
+**Addendum:** The docs do not mention whether these instructions operate on one or two
 stack cells per double. De facto, all interpreters use two cells per double;
 rfunge does so too, even in 64-bit mode (where a double could fit in a single cell)
 
@@ -122,6 +122,33 @@ X | (n — n)       | Exponential of single precision fp number (e**n)
 Y | (x y — n)     | Raise x to the power of y
 
 Trig functions work in radians
+
+## "FRTH" 0x46525448 ‘Some common forth commands’
+
+From the [rcFunge docs](https://www.rcfunge98.com/rcsfingers.html#FRTH)
+
+Instruction | Args | Description
+------------|------|-----------
+| D | (&nbsp;— n)     | Push depth of stack to tos
+| L | (… n — …)       | Forth Roll command
+| O | (a b — a b a)   | Forth Over command
+| P | (… n — …)       | Forth Pick command
+| R | (a b c — b c a) | Forth Rot command
+
+Stack operations are subject to the modes set by MODE
+
+Clarification
+
+ * P should reflect on a negative argument
+ * P should push 0 if argument is greater than stack size
+ * L should act like forth -roll with a negative argument
+ * L with an argument larger than the stack size is allowed, enough
+   zeroes will be created in order to fulfill the request. Example:
+   n543210a-L will leave a stack of: 2 3 4 5 0 0 0 0 0 0 1
+ * L, P: the top of stack is position 0
+
+**Addendum:** Note that `L` with negative argument is implemented as described
+in rcFunge and rfunge, but not in several other implementations of the fingerprint.
 
 ## "HRTI" 0x48525449 ‘High-Resolution Timer Interface’
 
@@ -287,3 +314,61 @@ X | (&nbsp;— n) |  pushes 10 onto the stack.
 Note that these are just digits, you still have to do the arithmetic
 yourself. Executing `MCMLXXXIV` will not leave 1984 on the stack. But
 executing `MCM\-+LXXX+++IV\-++` should.
+
+
+## "SOCK" 0x534F434B ‘tcp/ip socket extension’
+
+From the [rcFunge docs](https://www.rcfunge98.com/rcsfingers.html#SOCK)
+
+Instruction | Args | Description
+------------|------|-----------
+| A | (s — prt addr s)     | Accept a connection
+| B | (s ct prt addr — )   | Bind a socket
+| C | (s ct prt addr — )   | Open a connection
+| I | (0gnirts — addr)     | Convert an ascii ip address to a 32 bit address
+| K | (s — )               | Kill a connection
+| L | (n s — )             | Set a socket to listening mode (n=backlog size)
+| O | (n o s — )           | Set socket option
+| R | (V l s — bytes)      | Receive from a socket,
+| S | (pf typ pro — s)     | Create a socket
+| W | (V l s — retcode)    | Write to a socket
+
+note: All functions act as r on failure
+
+ - addr:   32 bit destination address
+ - ct:
+    * 1=AF_UNIX
+    * 2=AF_INET
+ - o:
+    * 1=SO_DEBUG
+    * 2=SO_REUSEADDR
+    * 3=SO_KEEPALIVE
+    * 4=SO_DONTROUTE
+    * 5=SO_BROADCAST
+    * 6=OOBINLINE
+ - pf:
+    * 1=PF_UNIX
+    * 2=PF_INET
+ - prt:     Port to connect to
+ - s:       Socket identifier
+ - typ:
+    * 1=SOCK_DGRAM
+    * 2=SOCK_STREAM
+ - pro:
+    * 1=tcp
+    * 2=udp
+ - V:       Vector to io buffer
+
+**Clarification**
+
+The socket descriptor s used in these functions could be either an index
+into a table of open sockets or else use the id returned by the OS. In
+either case the socket identifier needs to be usable by other IPs,
+therefore a socket table that is global to all IPs or else use the OS
+descriptors.
+
+ct=1 and pf=1 are a broken spec and should not be implemented. Usage of
+either of these should reflect.
+
+**Addendum:** rfunge does not support SO_DEBUG, SO_DONTROUTE, or OOBINLINE. (Or UNIX sockets of course). This
+fingerprint is not available on the web or in sandbox mode.
