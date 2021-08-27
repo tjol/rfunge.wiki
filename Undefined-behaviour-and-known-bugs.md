@@ -22,13 +22,13 @@ And what happens when `k`’s argument is negative? Does it reflect, act like `0
 
 Let's do a survey of what various interpreters do right now:
 
-**rfunge**
+**rfunge and cfunge**
 ```
-0k skips over single ;
+0k skips over cmd after ;...;
 3k executes cmd after ;...; thrice
-02-k acts like 0k
+02-k reflects
 0k skips next command
-0k ;v;vv acts like #;v;vv
+0k ;v;vv acts like ;v;#vv
 ```
 
 **CCBI**
@@ -39,16 +39,6 @@ Let's do a survey of what various interpreters do right now:
 02-k acts like 0k
 0k acts like #
 0k ;v;vv acts like # ;v;vv
-```
-
-**cfunge**
-
-```
-0k skips over cmd after ;...;
-3k executes cmd after ;...; thrice
-02-k reflects
-0k skips next command
-0k ;v;vv acts like ;v;#vv
 ```
 
 **FBBI**
