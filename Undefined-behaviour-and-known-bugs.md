@@ -91,4 +91,8 @@ As you can see, there’s clearly no agreement (and far be it from me to suggest
 
 ## `k` and `t`
 
-What happens when you iterate over a `t` instruction using `k`? It's fairly clear what *should* happen, and several interpreters (cfunge, pyfunge, funge++) appear to do the right thing. However, rfunge does not currently support creating multiple child IPs from one parent in the same tick. RCFunge 2 and CCBI mess this up in a different way, with RCFunge sending some of the child IPs in the wrong direction and CCBI sending then in wrong directions and not creating enough in the first place.
+What happens when you iterate over a `t` instruction using `k`? It's actually fairly clear what *should* happen, but it requires some care to get right. Some interpreters (rfunge, cfunge, pyfunge, funge++) do the right thing. RCFunge 2 and CCBI are examples of interpreters that get it wrong, with RCFunge sending some of the child IPs in the wrong direction and CCBI sending then in wrong directions and not creating enough in the first place.
+
+## `k` followed by `k`
+
+See the discussion [here](https://github.com/tjol/rfunge/issues/1) — if the instruction `k` is supposed to iterate on is another `k`, (e.g. `32kk'......>:#._@`), the behaviour, both in fact and in theory, becomes very dependent on where exactly the IP’s location is deemed to be at various points *during* the execution of a `k` instruction. Undefined behaviour par excellence, if there is a correct answer to this problem, it’s possible nobody has ever implemented it.
