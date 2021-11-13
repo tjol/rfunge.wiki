@@ -396,7 +396,7 @@ Instruction | Args | Description
 | U | ( — x1 y1 x2 y2)     | Query Bounds
 | I | ( — )                | Print current Drawing (if possible)
 
-All angles are in degrees, all headings are in pixels.
+All angles are in degrees, all distances are in pixels.
 
 To keep this fingerprint tame, a single Turtle and display is defined to be shared amongst all IP's. The turtle is not defined to wrap if it goes out of bounds (after all this interface might just as well be used to drive a real turtle robot.)
 
