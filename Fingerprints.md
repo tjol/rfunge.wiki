@@ -372,3 +372,32 @@ either of these should reflect.
 
 **Addendum:** rfunge does not support SO_DEBUG, SO_DONTROUTE, or OOBINLINE. (Or UNIX sockets of course). This
 fingerprint is not available on the web or in sandbox mode.
+
+
+## "TURT" 0x54555254 ‘Simple Turtle Graphics Library’
+
+From [the catseye library](https://github.com/catseye/Funge-98/blob/master/library/TURT.markdown) (‘Under development.’)
+
+Instruction | Args | Description
+------------|------|-----------
+| L | (angle — )           | Turn Left
+| R | (angle — )           | Turn Right
+| H | (angle — )           | Set Heading (0 = east)
+| F | (dist — )            | Go Forward
+| B | (dist — )            | Go Back
+| P | (pos — )             | Set Pen Position (0 = up, 1 = down)
+| C | (colour — )          | Set Pen Colour
+| N | (colour — )          | Clear with Colour
+| D | (disp — )            | Show Display (0 = off, 1 = on)
+| T | (x y — )             | Teleport
+| E | ( — pos)             | Query Pen Position
+| A | ( — angle)           | Query heading
+| Q | ( — x y)             | Query position
+| U | ( — x1 y1 x2 y2)     | Query Bounds
+| I | ( — )                | Print current Drawing (if possible)
+
+All angles are in degrees, all headings are in pixels.
+
+To keep this fingerprint tame, a single Turtle and display is defined to be shared amongst all IP's. The turtle is not defined to wrap if it goes out of bounds (after all this interface might just as well be used to drive a real turtle robot.)
+
+**Addendum:** RFunge supports this fingerprint both on the web and on the desktop; on the web, the ‘display’ is a `<canvas>` embedded in the user interface and `I` triggers a PNG download. The native version opens a GUI window (if possible) when the TURT display is requested, and writes an SVG file to the current directory on `I`. This corresponds to the behaviour of CCBI and cfunge, which do not support direct GUI output. TURT is disabled in sandbox mode. RFunge can be compiled without GUI support.
